@@ -1,0 +1,14 @@
+# 白名单模式：默认忽略本目录顶层其余内容
+# 只跟踪 rime/ 与 themes/wechat/，以及根目录文档
+/*
+!.gitignore
+!README.md
+!LICENSE
+!rime/
+!themes/
+/themes/*
+!/themes/wechat/
+
+# rime/ 目录内还有自己的 rime/.gitignore：
+#   忽略 build/、sync/、*.userdb*/、*.userdb.txt、user.yaml、moran_fixed_simp.txt
+# rime.bak/、pinyin/（运行时用户数据）以及其他主题 themes/{dms,noctalia,plasma}/ 均不跟踪

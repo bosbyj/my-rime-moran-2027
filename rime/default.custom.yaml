@@ -1,0 +1,61 @@
+# ===== [LOCAL] fcitx5-rime 本地配置 =====
+# 内容：启用方案（moran、moran_fixed）、候选个数 page_size=3、
+#       以及「保持既有手感」补丁（见下方 patch 注释）。
+# 说明：librime 读 default.yaml 后自动叠加本文件；patch 里的嵌套 map 是整段替换。
+# 修改后需重新部署。本地改动明细与来源见同目录 LOCAL_CHANGES.md。
+# 升级共享 /usr/share/rime-data/default.yaml 后，重新部署并 diff build/default.yaml。
+# =========================================
+customization:
+  distribution_code_name: Weasel
+  distribution_version: 0.16.0
+  generator: "Rime::SwitcherSettings"
+  modified_time: "Tue May 28 18:09:56 2024"
+  rime_version: 1.11.2
+patch:
+  schema_list:
+    - {schema: moran}
+    - {schema: moran_fixed}
+  # 自定义候选个数
+  menu:
+    page_size: 3
+  # 以下为保持既有手感的补丁：共享 default.yaml（rime-data 2026-05 更新）
+  # 与旧版存在行为差异，重建 build/default.yaml 时用这些条目对齐旧行为。
+  # 注意：patch 里的嵌套 map 是整节点替换，须写全段内容，不能只写要改的键。
+  # 若想改用上游行为，删掉本段即可（Tab 会变为切换候选，Shift_L 变为 inline_ascii）。
+  switcher:
+    caption: 〔方案選單〕
+    hotkeys:
+      - Control+Shift+grave
+      - Control+Shift+asciitilde
+    save_options:
+      - full_shape
+      - ascii_punct
+      - simplification
+      - traditionalization
+      - extended_charset
+      - zh_hant
+      - zh_hans
+      - zh_hant_tw
+      - emoji
+      - inflexible
+      - unicode_comment
+    fold_options: true
+    abbreviate_options: true
+    option_list_separator: '／'
+  key_binder:
+    bindings:
+      __patch:
+        - key_bindings:/emacs_editing
+        - key_bindings:/move_by_word_with_tab
+        - key_bindings:/paging_with_minus_equal
+        - key_bindings:/numbered_mode_switch
+  ascii_composer:
+    good_old_caps_lock: true
+    switch_key:
+      # 禁用单独按 Shift 切换中/英文输入（Shift+字母等组合键不受影响）
+      Shift_L: noop
+      Shift_R: noop
+      Control_L: noop
+      Control_R: noop
+      Caps_Lock: clear
+      Eisu_toggle: clear

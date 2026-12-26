@@ -1,0 +1,9 @@
+backup_config_files: true
+distribution_code_name: "fcitx-rime"
+distribution_name: Rime
+distribution_version: 5.1.17
+install_time: "Fri May 24 00:34:17 2024"
+installation_id: "9f13d95e-0eb0-46a9-8923-f665e42f6c0c"
+rime_version: 1.18.0
+sync_dir: "/home/augusto/.local/share/fcitx5/rime/sync"
+update_time: "Sat Dec 12 23:26:32 2026"

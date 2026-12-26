@@ -1,0 +1,23 @@
+# fcitx5-rime 本地版本控制忽略规则（仅用于 git；rime 不读取本文件）
+# 当前目录不是 git 仓库，本文件为将来纳入版本控制预留。
+
+# 重新部署会重建的生成物
+build/
+
+# Rime 同步目录：每次「同步 / 重新部署」由 fcitx5-rime 自动生成/更新（约 24M）
+sync/
+
+# 运行时用户词典（LevelDB，个人词频数据；单独备份，不纳入版本控制）
+*.userdb*/
+*.userdb.txt
+
+# 运行时状态
+user.yaml
+
+# 运行时自动生成的调频表导出（测试 moran_fixed 产生）
+moran_fixed_simp.txt
+
+# 注意：以下文件故意不忽略（需跟踪/备份）
+#   moran_custom_phrases.txt  —— 自定义短语（用户数据）
+#   LOCAL_CHANGES.md          —— 本地改动与来源清单
+#   AGENTS.md / MEMORY.md     —— 维护文档
